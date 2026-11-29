@@ -31,7 +31,7 @@ if (linksCard) linksCard.id = 'links-card';
 const stash = document.createElement('div'); stash.hidden = true;
 [...panel.children].forEach(c => stash.appendChild(c)); // old content parked, cards are picked from it below
 const side = document.createElement('aside'); side.className = 'sidebar';
-side.innerHTML = `<div class="sb-head"><div class="sb-logo">V</div><div class="sb-brand"><b>VEX</b><small>لوحة التحكم</small></div><button class="sb-toggle" id="sb-toggle" aria-label="طي القائمة">${svg('fold')}</button></div><nav class="sb-nav" id="sb-nav"><span class="sb-pill" id="sb-pill"></span></nav><div class="sb-foot"></div>`;
+side.innerHTML = `<div class="sb-head"><div class="sb-logo">ح</div><div class="sb-brand"><b>حمزة</b><small>لوحة التحكم</small></div><button class="sb-toggle" id="sb-toggle" aria-label="طي القائمة">${svg('fold')}</button></div><nav class="sb-nav" id="sb-nav"><span class="sb-pill" id="sb-pill"></span></nav><div class="sb-foot"></div>`;
 const nav = side.querySelector('#sb-nav');
 PAGES.forEach(([id,label,ic,,group]) => {
   if (group) { const l = document.createElement('div'); l.className = 'sb-label'; l.textContent = group; nav.appendChild(l); }
@@ -42,7 +42,7 @@ const siteBtn = document.createElement('a'); siteBtn.className = 'sb-item'; site
 const outBtn = document.createElement('button'); outBtn.className = 'sb-item'; outBtn.innerHTML = svg('out') + '<span class="t">خروج</span>'; outBtn.onclick = () => $('logout-btn').click();
 foot.append(siteBtn, outBtn);
 const main = document.createElement('div'); main.className = 'main';
-const hdr = document.createElement('header'); hdr.className = 'hdr'; hdr.innerHTML = '<div class="crumbs">VEX › <b id="crumb">نظرة عامة</b></div><div class="sp"></div><span class="live">متصل</span>';
+const hdr = document.createElement('header'); hdr.className = 'hdr'; hdr.innerHTML = '<div class="crumbs">حمزة › <b id="crumb">نظرة عامة</b></div><div class="sp"></div><span class="live">متصل</span>';
 const pages = document.createElement('div'); pages.className = 'pages';
 main.append(hdr, pages);
 const pageEl = {};
