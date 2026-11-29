@@ -71,12 +71,16 @@ textarea{min-height:70px;resize:vertical}
 
 
 </style>
-<link rel="stylesheet" href="niches.css?v=premium-20261123">
+<link rel="stylesheet" href="./niches.css?v=premium-20261123">
 <style>@media(max-width:600px){.work-row{flex-wrap:wrap}.work-row .ops{width:100%;flex-wrap:wrap}.topbar .actions{flex-wrap:wrap}}
 
 </style>
 <style>.card{border-top:2px solid var(--purple-deep)}.card h2{color:var(--purple-bright)}.logo span{color:var(--purple-bright)}input:focus,textarea:focus{outline:2px solid var(--purple);outline-offset:2px}</style>
-<link rel="stylesheet" href="brand.css?v=premium-20261123">
+<link rel="stylesheet" href="./brand.css?v=premium-20261123">
+<link rel="stylesheet" href="admin-skin.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
 <style>.ai-account #works-list .danger,.ai-account #niches-admin .danger{display:none!important}.ai-account #panel-view:before{content:'حساب AI · إضافة وتعديل فقط · كل تغيير بيتسجل';display:block;padding:16px;color:#c7a6f7;border:1px solid #7746b944;border-radius:14px;margin-bottom:20px}</style></head>
 <body>
 
@@ -240,14 +244,14 @@ function showLogin() {
 
 /* ---------- room screens ---------- */
 const ROOM_CATALOG=[
- ["1-vxw5.mp4","فيديو 1 (كابتشن)","posters/1-vxw5.jpg"],
- ["8-vxw4.mp4","فيديو 2","posters/8-vxw4.jpg"],
- ["1-vxw6.mp4","فيديو 3","posters/1-vxw6.jpg"],
- ["1-vex-stand-out.mp4","ستاند أوت","posters/1-vex-stand-out.jpg"],
- ["1-vex-motion.mp4","موشن حمزة","posters/1-vex-motion.jpg"],
- ["5-vxw1.mp4","فيديو 4","posters/5-vxw1.jpg"],
- ["6-vxw2.mp4","فيديو 5","posters/6-vxw2.jpg"],
- ["7-vxw3.mp4","فيديو 6","posters/7-vxw3.jpg"]];
+ ["1-vxw5.mp4","فيديو 1 (كابتشن)","./posters/1-vxw5.jpg"],
+ ["8-vxw4.mp4","فيديو 2","./posters/8-vxw4.jpg"],
+ ["1-vxw6.mp4","فيديو 3","./posters/1-vxw6.jpg"],
+ ["1-vex-stand-out.mp4","ستاند أوت","./posters/1-vex-stand-out.jpg"],
+ ["1-vex-motion.mp4","موشن حمزة","./posters/1-vex-motion.jpg"],
+ ["5-vxw1.mp4","فيديو 4","./posters/5-vxw1.jpg"],
+ ["6-vxw2.mp4","فيديو 5","./posters/6-vxw2.jpg"],
+ ["7-vxw3.mp4","فيديو 6","./posters/7-vxw3.jpg"]];
 const ROOM_DEFAULT=["1-vxw5.mp4","8-vxw4.mp4","1-vxw6.mp4","1-vex-stand-out.mp4"];
 async function loadRoom(){
   let cur=ROOM_DEFAULT;
@@ -492,8 +496,8 @@ $("links-save").onclick = async () => {
 
 boot();
 </script>
-<script src="niches.js"></script>
-<script src="admin-niches.js"></script><script>(() => {
+<script src="./niches.js"></script>
+<script src="./admin-niches.js"></script><script>(() => {
   'use strict';
   const KEY='faq_v1';
   const DEF=[
@@ -531,5 +535,6 @@ boot();
   sb.auth.getSession().then(({data})=>{if(data.session)load();});sb.auth.onAuthStateChange((ev,s)=>{if(s&&!loaded)load();});
 })();
 </script>
+<script src="admin-shell.js?v=3"></script>
 </body>
 </html>
