@@ -137,6 +137,8 @@ footer{background:var(--ink);color:#8a80c4;padding:30px clamp(16px,3.4vw,52px) 4
 .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}.mh h3{margin:0;font-size:24px}
 .x{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:rgba(139,61,255,.2);color:#fff;font-size:20px}
 .row2{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;direction:ltr}.vi{flex:none;width:min(66vw,290px);scroll-snap-align:center}
+.vi p.cr{font-size:11px;line-height:1.5;color:var(--mu);opacity:.7;direction:ltr;text-align:left;margin-top:4px}.vi p.cr a{color:inherit;text-decoration:underline}
+.vi.wide{width:min(100%,520px)}.vi p.nt{font-size:12px;opacity:.8;margin-top:2px}.vi.wide video{aspect-ratio:16/9;object-fit:contain}
 .vi video{width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:cover}.vi p{margin:8px 4px 0;color:var(--mu);font-size:14px;direction:rtl}
 .empty{padding:50px 10px;text-align:center;color:var(--mu);line-height:2}
 .js .rv{opacity:0;transform:translateY(40px)}
@@ -361,8 +363,11 @@ function renderPL(){
  $('#pl').innerHTML=PL.map((p,i)=>`<button class="card ${p.videos.length?'':'soon'}" data-i="${i}" data-c><div class="th">${p.videos.length?(p.cover?`<img loading="lazy" alt="" src="${p.cover}">`:`<video muted playsinline preload="metadata" src="${p.fv}#t=0.6"></video>`):'<b>SOON</b>'}<span class="no">${String(i+1).padStart(2,'0')}</span></div><div class="in"><h3>${p.ar}</h3><p>${p.da}</p><div class="go">${p.videos.length?p.videos.length+' فيديو · افتح ←':'قريبًا'}</div></div></button>`).join('');
  $$('#pl .card').forEach(c=>c.onclick=()=>openPL(+c.dataset.i));
 }
+const NOTE={'3-ai-apartment-walkthrough.mp4':'تم تحويله من صور إلى فيديو بالذكاء الاصطناعي'};const noteOf=u=>{const t=NOTE[String(u).split('/').pop().split('?')[0]];return t?'<p class="nt">'+t+'</p>':''};const WIDE={'3-ai-apartment-walkthrough.mp4':1};const isWide=u=>WIDE[String(u).split('/').pop().split('?')[0]]?' wide':'';
+const MUSIC_CREDIT={'2-ai-construction-story.mp4':1};
+const creditOf=u=>MUSIC_CREDIT[String(u).split('/').pop().split('?')[0]]?'<p class="cr">Music: "Eternity" by <a href="https://incompetech.com/wordpress/2016/06/eternity/" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Music edited and mixed.</p>':'';
 function openPL(i){const p=PL[i];$('#mt').textContent=p.en?p.ar+' · '+p.en:p.ar;
- $('#mbody').innerHTML=p.videos.length?`<div class="row2">${p.videos.map(v=>`<div class="vi"><video controls controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback oncontextmenu="return false" playsinline preload="metadata" poster="${v.poster}" src="${v.src}"></video><p>${v.ar}</p></div>`).join('')}</div>`:`<div class="empty">أعمال القسم ده قيد التجهيز وهتتضاف قريب.</div>`;
+ $('#mbody').innerHTML=p.videos.length?`<div class="row2">${p.videos.map(v=>`<div class="vi${isWide(v.src)}"><video controls controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback oncontextmenu="return false" playsinline preload="metadata" poster="${v.poster}" src="${v.src}"></video><p>${v.ar}</p>${noteOf(v.src)}${creditOf(v.src)}</div>`).join('')}</div>`:`<div class="empty">أعمال القسم ده قيد التجهيز وهتتضاف قريب.</div>`;
  $('#modal').classList.add('open');document.body.style.overflow='hidden'}
 function closeM(){$$('#mbody video').forEach(v=>v.pause());$('#modal').classList.remove('open');document.body.style.overflow=''}
 $('#mx').onclick=closeM;$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
@@ -424,7 +429,7 @@ renderFAQ(FAQ0);
 const SB='https://aoabbtazodqpkkriitfj.supabase.co/rest/v1/site_links?select=key,url&key=in.(niches_config_v1,whatsapp,faq_v1)',KEY='sb_publishable_PKo1mx_pBxg16R8y2_6y6Q_aGRWWDU4';
 const okU=u=>{try{const x=new URL(u);return x.protocol==='https:'}catch{return false}};
 const isVid=u=>okU(u)&&/\.(mp4|webm|mov)(\?|#|$)/i.test(u);
-const PM={'2-ai-construction-story.mp4':'2-ai-construction-story-poster.jpg','5-vxw1.mp4':'1-vxw1.jpg','6-vxw2.mp4':'2-vxw2.jpg','1-coffee-before-after.mp4':'2-coffee-before-after-poster.jpg','1-vxw6.mp4':'2-vxw6.jpg','1-intl-edit.mp4':'1-intl-edit-poster.jpg','8-vxw4.mp4':'4-vxw4.jpg','7-vxw3.mp4':'3-vxw3.jpg','1-med-dentist.mp4':'1-med-dentist-poster.jpg'};
+const PM={'3-ai-apartment-walkthrough.mp4':'3-ai-apartment-walkthrough-poster.jpg','2-ai-construction-story.mp4':'2-ai-construction-story-poster.jpg','5-vxw1.mp4':'1-vxw1.jpg','6-vxw2.mp4':'2-vxw2.jpg','1-coffee-before-after.mp4':'2-coffee-before-after-poster.jpg','1-vxw6.mp4':'2-vxw6.jpg','1-intl-edit.mp4':'1-intl-edit-poster.jpg','8-vxw4.mp4':'4-vxw4.jpg','7-vxw3.mp4':'3-vxw3.jpg','1-med-dentist.mp4':'1-med-dentist-poster.jpg'};
 const posterOf=u=>{const f=u.split('/').pop().split('?')[0];return PM[f]?B+PM[f]:''};
 fetch(SB,{headers:{apikey:KEY}}).then(r=>r.ok?r.json():[]).then(rows=>{
  const m={};(rows||[]).forEach(r=>m[r.key]=r.url);
