@@ -424,7 +424,7 @@ renderFAQ(FAQ0);
 const SB='https://aoabbtazodqpkkriitfj.supabase.co/rest/v1/site_links?select=key,url&key=in.(niches_config_v1,whatsapp,faq_v1)',KEY='sb_publishable_PKo1mx_pBxg16R8y2_6y6Q_aGRWWDU4';
 const okU=u=>{try{const x=new URL(u);return x.protocol==='https:'}catch{return false}};
 const isVid=u=>okU(u)&&/\.(mp4|webm|mov)(\?|#|$)/i.test(u);
-const PM={'5-vxw1.mp4':'1-vxw1.jpg','6-vxw2.mp4':'2-vxw2.jpg','1-coffee-before-after.mp4':'2-coffee-before-after-poster.jpg','1-vxw6.mp4':'2-vxw6.jpg','1-intl-edit.mp4':'1-intl-edit-poster.jpg','8-vxw4.mp4':'4-vxw4.jpg','7-vxw3.mp4':'3-vxw3.jpg','1-med-dentist.mp4':'1-med-dentist-poster.jpg'};
+const PM={'2-ai-construction-story.mp4':'2-ai-construction-story-poster.jpg','5-vxw1.mp4':'1-vxw1.jpg','6-vxw2.mp4':'2-vxw2.jpg','1-coffee-before-after.mp4':'2-coffee-before-after-poster.jpg','1-vxw6.mp4':'2-vxw6.jpg','1-intl-edit.mp4':'1-intl-edit-poster.jpg','8-vxw4.mp4':'4-vxw4.jpg','7-vxw3.mp4':'3-vxw3.jpg','1-med-dentist.mp4':'1-med-dentist-poster.jpg'};
 const posterOf=u=>{const f=u.split('/').pop().split('?')[0];return PM[f]?B+PM[f]:''};
 fetch(SB,{headers:{apikey:KEY}}).then(r=>r.ok?r.json():[]).then(rows=>{
  const m={};(rows||[]).forEach(r=>m[r.key]=r.url);
