@@ -252,7 +252,8 @@ var SOLIDS=[
    return{V:V,S:A,
     fV:['V = π r² h','= 3.14 × '+n2(r)+'² × '+n2(h),'= '+n2(V)],
     fS:['S = 2πr² + 2πrh','= 2×3.14×'+n2(r)+'² + 2×3.14×'+n2(r)+'×'+n2(h),'= '+n2(A)]}},
- geo:function(d){return new THREE.CylinderGeometry(d.r*S,d.r*S,d.h*S,44,1)}},
+ geo:function(d){return new THREE.CylinderGeometry(d.r*S,d.r*S,d.h*S,44,1)},
+ detail:function(d){var r=d.r*S,h=d.h*S,p=[],k,a;for(k=0;k<2;k++){a=k*Math.PI;p.push(Math.cos(a)*r*1.002,-h/2,Math.sin(a)*r*1.002,Math.cos(a)*r*1.002,h/2,Math.sin(a)*r*1.002)}return p}},
 
 {id:'cone',name:'مخروط',
  dims:[{k:'r',lb:'نصف قطر القاعدة r',min:0.5,max:5,step:0.1,v:3},
@@ -261,7 +262,8 @@ var SOLIDS=[
    return{V:V,S:A,
     fV:['V = ⅓ π r² h','= ⅓ × 3.14 × '+n2(r)+'² × '+n2(h),'= '+n2(V)],
     fS:['S = πr² + πrl','l = √(r² + h²) = '+n2(l),'= 3.14×'+n2(r)+'² + 3.14×'+n2(r)+'×'+n2(l),'= '+n2(A)]}},
- geo:function(d){return new THREE.ConeGeometry(d.r*S,d.h*S,44,1)}},
+ geo:function(d){return new THREE.ConeGeometry(d.r*S,d.h*S,44,1)},
+ detail:function(d){var r=d.r*S,h=d.h*S,p=[],k,a;for(k=0;k<2;k++){a=k*Math.PI;p.push(0,h/2,0,Math.cos(a)*r*1.002,-h/2,Math.sin(a)*r*1.002)}return p}},
 
 {id:'sphere',name:'كرة',
  dims:[{k:'r',lb:'نصف القطر r',min:0.5,max:5,step:0.1,v:3.5}],
@@ -269,7 +271,8 @@ var SOLIDS=[
    return{V:V,S:A,
     fV:['V = 4/3 π r³','= 4/3 × 3.14 × '+n2(r)+'³','= '+n2(V)],
     fS:['S = 4πr²','= 4 × 3.14 × '+n2(r)+'²','= '+n2(A)]}},
- geo:function(d){return new THREE.SphereGeometry(d.r*S,36,26)}},
+ geo:function(d){return new THREE.SphereGeometry(d.r*S,36,26)},
+ detail:function(d){var r=d.r*S*1.004,p=[],i,a,b,N=64;for(i=0;i<N;i++){a=i/N*6.283185307;b=(i+1)/N*6.283185307;p.push(Math.cos(a)*r,0,Math.sin(a)*r,Math.cos(b)*r,0,Math.sin(b)*r);p.push(Math.cos(a)*r,Math.sin(a)*r,0,Math.cos(b)*r,Math.sin(b)*r,0)}return p}},
 
 {id:'pyr',name:'هرم رباعي',
  dims:[{k:'a',lb:'ضلع القاعدة a',min:1,max:10,step:0.1,v:6},
@@ -326,7 +329,7 @@ var rim=new THREE.DirectionalLight(0x9a5bff,3.2);rim.position.set(-5,-1.5,-4);sc
 var fill=new THREE.DirectionalLight(0x8f6ae0,1.5);fill.position.set(-2,4,-5);scene.add(fill);
 scene.add(new THREE.AmbientLight(0x3a2a5e,1.5));
 
-var group=new THREE.Group();scene.add(group);
+var group=new THREE.Group();group.rotation.order='YXZ';scene.add(group);
 
 var clipPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),0);
 var matBody=new THREE.MeshStandardMaterial({color:0x6a4bc4,metalness:0.38,roughness:0.30,emissive:0x2d1170,emissiveIntensity:0.55,envMapIntensity:1.9,side:THREE.DoubleSide,clippingPlanes:[clipPlane],clipShadows:false});
@@ -338,6 +341,7 @@ var body=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),matBody);group.add(body);
 var edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1),18),matEdge);group.add(edges);
 var capMesh=new THREE.Mesh(new THREE.BufferGeometry(),matCap);capMesh.visible=false;group.add(capMesh);
 var capLine=new THREE.LineLoop(new THREE.BufferGeometry(),matCapLine);capLine.visible=false;group.add(capLine);
+var detail=new THREE.LineSegments(new THREE.BufferGeometry(),matEdge);detail.visible=false;group.add(detail);
 
 /* halo behind the solid */
 (function(){
@@ -437,6 +441,8 @@ function rebuild(){
   body.geometry.dispose();body.geometry=g;
   secGeo=g.index?g.toNonIndexed():g;
   edges.geometry.dispose();edges.geometry=new THREE.EdgesGeometry(g,22);
+  detail.geometry.dispose();detail.geometry=new THREE.BufferGeometry();detail.visible=false;
+  if(cur.detail){var dp=cur.detail(dim);if(dp&&dp.length){var dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dp),3));detail.geometry=dg;detail.visible=true}}
   halfH=Math.max(0.15,g.boundingBox.max.y);
   var r=g.boundingSphere.radius||1;
   baseZoom=r/Math.sin(FOVR/2)/0.82;
@@ -444,6 +450,7 @@ function rebuild(){
   target.V=m.V;target.S=m.S;
   $('#fV').innerHTML=lines(m.fV);
   $('#fS').innerHTML=lines(m.fS);
+  var hv=$('#hVal');if(hv)hv.textContent=n2(st.cutFrac*halfH/S)+' cm';
   updateSection();
 }
 function lines(arr){
@@ -470,7 +477,6 @@ function setSolid(id,animate){
   rebuild();
   if(animate){
     group.scale.setScalar(0.80);
-    st.tRotY=st.rotY-0.75;
     scaleIn=1;
   }
 }
@@ -551,13 +557,11 @@ function paint(el){var mn=parseFloat(el.min),mx=parseFloat(el.max);el.style.setP
 /* ---------- touch / drag ---------- */
 var pointers=new Map(),pinchD=0,pinchF=1,hintGone=false;
 function hideHint(){if(hintGone)return;hintGone=true;var el=$('#hint');if(el)el.classList.add('gone')}
+function twoPoints(){var ps=[];pointers.forEach(function(p){ps.push(p)});return ps}
 canvas.addEventListener('pointerdown',function(e){
   try{canvas.setPointerCapture(e.pointerId)}catch(err){}
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pointers.size===2){
-    var ps=Array.from(pointers.values());
-    pinchD=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);pinchF=st.tZoomF;
-  }
+  pinchD=0;pinchF=st.tZoomF;
   st.vx=0;lastAct=performance.now();hideHint();
 },{passive:true});
 canvas.addEventListener('pointermove',function(e){
@@ -566,19 +570,20 @@ canvas.addEventListener('pointermove',function(e){
   p.x=e.clientX;p.y=e.clientY;
   if(pointers.size===1){
     st.tRotY+=dx*0.0088;
-    st.tRotX=clamp(st.tRotX+dy*0.0088,-1.30,1.30);
-    st.vx=dx*0.0075;
+    st.tRotX=clamp(st.tRotX+dy*0.0088,-1.45,1.45);
+    st.vx=dx*0.0012;
   }else if(pointers.size===2){
-    var ps=Array.from(pointers.values());
+    var ps=twoPoints();
     var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
-    if(pinchD>4)st.tZoomF=clamp(pinchF*(pinchD/d),0.55,1.85);
+    if(!pinchD){pinchD=d;pinchF=st.tZoomF}
+    else if(pinchD>4){st.tZoomF=clamp(pinchF*(pinchD/d),0.55,1.85)}
   }
   lastAct=performance.now();
 },{passive:true});
-function up(e){pointers.delete(e.pointerId);pinchD=0;lastAct=performance.now()}
+function up(e){pointers.delete(e.pointerId);pinchD=0;pinchF=st.tZoomF;lastAct=performance.now()}
 canvas.addEventListener('pointerup',up,{passive:true});
 canvas.addEventListener('pointercancel',up,{passive:true});
-canvas.addEventListener('pointerleave',up,{passive:true});
+canvas.addEventListener('lostpointercapture',up,{passive:true});
 
 /* ---------- loop ---------- */
 function tick(){
@@ -589,8 +594,8 @@ function tick(){
     group.scale.setScalar(s);
   }
   if(pointers.size===0){
-    st.tRotY+=st.vx;st.vx*=0.93;
-    if(Math.abs(st.vx)<0.0002)st.vx=0;
+    st.tRotY+=st.vx;st.vx*=0.86;
+    if(Math.abs(st.vx)<0.0004)st.vx=0;
     if(now-lastAct>3200)st.tRotY+=0.0021;
   }
   st.rotX+=(st.tRotX-st.rotX)*0.15;
